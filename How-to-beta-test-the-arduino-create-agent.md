@@ -1,6 +1,3 @@
-
-# How to beta test the arduino-create-agent
-
 1. Start by installing the production version of the arduino-create-agent by going to https://create.arduino.cc/getting-started/plugin/welcome
 (it's possible that you already have it: if you can see the arduino icon :infinity: in the tray bar).
 2. Click on the icon in the tray bar and click **quit plugin**.
