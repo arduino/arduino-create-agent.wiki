@@ -1,13 +1,13 @@
 
-If you want to try the latest version of the Arduino Create Agent, also known as Create Plugin, here you will find all the information to do it.
+If you want to try the latest version of the Arduino Create Agent, also known as Create Plugin, here you will find all the information you need.
 
 ## Download
 
-To get the latest version of the Agent please visit the [releases page](https://github.com/arduino/arduino-create-agent/releases) and search for the latest `-dev` release. At the time of the writing the latest version is the [1.2-dev](https://github.com/arduino/arduino-create-agent/releases/tag/1.2.0-dev).
+To get the latest version of the Agent please visit the [releases page](https://github.com/arduino/arduino-create-agent/releases) and pick for the latest `-dev` release. At the time of the writing the most recent version is the [1.2-dev](https://github.com/arduino/arduino-create-agent/releases/tag/1.2.0-dev).
 
 ## Install
 
-The Agent is distributed with an installer that will take care of all the steps.
+The Agent is distributed with an installer that will take care of all the steps. Run the installer and follow the on-screen instructions
 
 
 ## Report issues
