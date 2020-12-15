@@ -1,0 +1,27 @@
+# How to use crash-report functionality
+
+In version 1.2.0 crash-report functionality has been added. It allows users to report issues in a better way, helping us developers to solve sneaky bugs :bug: 
+
+## How to enable them
+By default, the crash-report generation is turned off. To turn on the functionality, you have to enable `crashreport = true` entry in `config.ini`. This file is located in the same location as the `ArduinoCreateBridge`. A quick search should help.
+
+## Where are the crash-reports
+Crash-reports are placed in a folder called `logs` in the same folder where the `ArduinoCreateBridge` lives. A quick search should help here too.
+- In Linux they should be placed in `~/ArduinoCreateAgent-<version>/logs`
+- In windows they should be placed in `C:\users\<username>\Appdata\Roaming\ArduinoCreateAgent-<version>\logs`
+- In MacOS
+
+## How to clean the generated files
+If you have files inside `logs` directory you should be able to click an entry in the tray icon's menu called **Remove crash reports**
+This will delete all the `logs` folder.
+
+![](https://user-images.githubusercontent.com/34278123/102107459-0d752500-3e32-11eb-8800-cda3ce8fa967.png)
+
+If there are no logs to clean the option is disabled
+
+![](https://user-images.githubusercontent.com/34278123/102107489-136b0600-3e32-11eb-8567-e8575d447932.png)
+
+### Remember to upload the crash-report when opening an [issue](https://github.com/arduino/arduino-create-agent/issues/new/choose) :love_letter: 
+
+
+ 
