@@ -9,7 +9,7 @@ By default, the crash-report generation is turned off. To turn on the functional
 Crash-reports are placed in a folder called `logs` in the same folder where the `ArduinoCreateBridge` lives. A quick search should help here too.
 - In Linux they should be placed in `~/ArduinoCreateAgent-<version>/logs`
 - In windows they should be placed in `C:\users\<username>\Appdata\Roaming\ArduinoCreateAgent-<version>\logs`
-- In MacOS
+- In MacOS they should be placed in `~/Applications/ArduinoCreateAgent-<version>/ArduinoCreateAgent.app/Contents/MacOS/logs`
 
 ## How to clean the generated files
 If you have files inside `logs` directory you should be able to click an entry in the tray icon's menu called **Remove crash reports**
