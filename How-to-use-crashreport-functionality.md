@@ -1,8 +1,8 @@
 # How to use crash-report functionality
 
-In version 1.2.0 crash-report functionality has been added. It allows users to report issues in a better way, helping us developers to solve sneaky bugs :bug: 
+In version [1.2.0-rc2](https://github.com/arduino/arduino-create-agent/releases/tag/1.2.0-rc2) crash-report functionality has been added. It allows users to report issues in a better way, helping us developers to solve sneaky bugs :bug: 
 
-## How to enable them
+## How to enable it
 By default, the crash-report generation is turned off. To turn on the functionality, you have to enable `crashreport = true` entry in `config.ini`. This file is located in the same location as the `ArduinoCreateBridge`. A quick search should help.
 
 ## Where are the crash-reports
@@ -17,7 +17,7 @@ This will delete all the `logs` folder.
 
 ![](https://user-images.githubusercontent.com/34278123/102107459-0d752500-3e32-11eb-8800-cda3ce8fa967.png)
 
-If there are no logs to clean the option is disabled
+If there are no crash-reports to clean the option is disabled
 
 ![](https://user-images.githubusercontent.com/34278123/102107489-136b0600-3e32-11eb-8567-e8575d447932.png)
 
