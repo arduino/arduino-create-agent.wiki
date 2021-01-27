@@ -44,6 +44,9 @@ INFO[0000] 	There are no serial ports to list.
 ```
 </details>
 
+### Compile with systray support
+Is possible to build also with tray icon support. In order to do so, you have to install first the libraries required for the tray icon with `sudo apt install libappindicator3-dev gir1.2-appindicator3-0.1 libgtk-3-dev` and then use `sudo go build -v -i` to build instead of step 4 in the previous section
+
 ### Bonus
 To start the binary without having to allocate a full terminal window to it you can run with the `&` operator and `nohup`: `nohup ./arduino-create-agent &`:
 - `&` starts the program in the background
