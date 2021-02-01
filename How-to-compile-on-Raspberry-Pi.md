@@ -1,5 +1,3 @@
-## How to compile on Raspberry Pi
-
 1. In order to compile the Agent yourself, first you have to install golang with `sudo apt update && sudo apt install golang`
 2. Then clone the repository with `git clone https://github.com/arduino/arduino-create-agent.git`
 3. Change directory to the newly created directory: `cd arduino-create-agent/`
