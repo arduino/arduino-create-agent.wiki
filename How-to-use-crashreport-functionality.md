@@ -1,5 +1,3 @@
-# How to use crash-report functionality
-
 In version [1.2.0-rc2](https://github.com/arduino/arduino-create-agent/releases/tag/1.2.0-rc2) crash-report functionality has been added. It allows users to report issues in a better way, helping us developers to solve sneaky bugs :bug: 
 
 ## How to enable it
