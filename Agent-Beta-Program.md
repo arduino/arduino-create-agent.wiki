@@ -6,7 +6,7 @@ If you want to try the latest version of the Arduino Create Agent, here you will
 
 ## Download
 
-To get the latest version of the Agent please visit the [releases page](https://github.com/arduino/arduino-create-agent/releases) and pick for the latest `-rc` release. At the time of the writing, the most recent version is the [1.2.0-rc4](https://github.com/arduino/arduino-create-agent/releases/tag/1.2.0-rc4).
+To get the latest version of the Agent please visit the [releases page](https://github.com/arduino/arduino-create-agent/releases) and pick the latest `-rc` release.
 
 ## Install
 
