@@ -83,20 +83,25 @@ You will receive an object of all the boards connected with USB or over the netw
 
 To read input from a board connected to USB you must first open the port with the command
 
-    open /dev/ttyACM0 9600
+    open /dev/ttyACM0 9600 [buffer type]
 
-where you should replace /dev/ttyACM0 with the actual port and 9600 with the baud.
+Where you should replace /dev/ttyACM0 with the actual port and 9600 with the baud.
+
+You can specify a buffer type to use when opening a serial connection, you can use either:
+- `timed`: the one used with the [web editor](https://create.arduino.cc/editor)
+- `default`: it does not use a buffer. It's the one used if not specified.
+- `timedraw`: the serial communication happens in a binary format without UTF8 encoding. But the messages are encoded in base64, you have to decode them to read them.
+
 
 You will receive a message like:
 
 ```json
 {
-  "Cmd":"Open",
-  "Desc":"Got register/open on port.",
-  "Port":"/dev/ttyACM0",
-  "IsPrimary":true,
-  "Baud":9600,
-  "BufferType":""
+  "Cmd": "Open",
+  "Desc": "Got register/open on port.",
+  "Port": "/dev/ttyACM0",
+  "Baud": 9600,
+  "BufferType": "default"
 }
 ```
 
@@ -137,7 +142,7 @@ or
 
 ### Receiving and sending data
 
-While a port is open you can send input with
+While a port is open, you can send input with
 
     send /dev/ttyACM0 hello
 
