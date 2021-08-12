@@ -149,15 +149,17 @@ While a port is open, you can send input with
 with a reply like
 
 ```json
-{"Cmd":"Queued","QCnt":1,"Ids":[""],"D":["hello"],"Port":"/dev/ttyACM0"}
-{"Cmd":"Write","QCnt":0,"Id":"","P":"/dev/ttyACM0"}
-{"Cmd":"CompleteFake","Id":"","P":"/dev/ttyACM0"}
+send /dev/ttyACM0 hello
 ```
+
+You can also send binary data with `sendraw` command, the same way you do with send.
+The data must be encoded in base64 format. The agent decodes it and sends the binary data back to the board. If you use timedraw as buffertype you get also the base64 encoding of the binary data from the board.
 
 You can receive output from the serial port by listening to messages like this:
 
 ```json
 {
+  "P": "/dev/ttyACM0",
   "D":"output string\r\n"
 }
 ```
