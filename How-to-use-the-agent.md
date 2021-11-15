@@ -192,24 +192,27 @@ The payload is a json object that looks like this:
 
 ```json
 {
-  "board":"arduino:avr:leonardo",
-  "port":"/dev/ttyACM1",
-  "commandline":"\"{runtime.tools.avrdude.path}/bin/avrdude\" \"-C{runtime.tools.avrdude.path}/etc/avrdude.conf\" -v -patmega32u4 -cavr109 -P{serial.port} -b57600 -D \"-Uflash:w:{build.path}/{build.project_name}.hex:i\"",
-  "signature":"97db97ced2c",
-  "hex":"OjEwMDAwMDAwMEM5NEU1MDAwQzk0MEQwMTBDOTQwRDAxMEM5NDBEMDE2MQ0KOjEwMDAxMDAwMEM5NDBEMDEwQzk0M",
-  "filename":"Blink.ino.hex",
-  "extrafiles": [],
-  "extra":{
-    "auth":{
-      "username":null,
-      "password":null,
-      "private_key":null,
-      "port":null
-    },
-    "wait_for_upload_port":true,
-    "use_1200bps_touch":true,
-    "network":false,
-  }
+   "board":"arduino:avr:leonardo",
+   "commandline":"\"{runtime.tools.avrdude.path}/bin/avrdude\" \"-C{runtime.tools.avrdude.path}/etc/avrdude.conf\" -v -patmega32u4 -cavr109 -P{serial.port} -b57600 -D \"-Uflash:w:{build.path}/{build.project_name}.hex:i\"",
+   "data":"OjEwMDAwMDAwMEM5NEU1MDAwQzk0MEQwMTBDOTQwRDAxMEM5NDBEMDE2MQ0KOjEwMDAxMDAwMEM5NDBEMDEwQzk0M",
+   "extra":{
+      "auth":{
+         "username":null,
+         "password":null,
+         "private_key":null,
+         "port":null
+      },
+      "use_1200bps_touch":true,
+      "wait_for_upload_port":true
+   },
+   "extrafiles":[
+      
+   ],
+   "filename":"Blink.hex",
+   "hex":"OjEwMDAwMDAwMEM5NEU1MDAwQzk0MEQwMTBDOTQwRDAxMEM5NDBEMDE2MQ0KOjEwMDAxMDAwMEM5NDBEMDEwQzk0M",
+   "network":false,
+   "port":"/dev/ttyACM1",
+   "signature":"97db97ced2c"
 }
 ```
 
