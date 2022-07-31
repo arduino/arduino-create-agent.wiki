@@ -7,7 +7,8 @@ The agent supports multiple configuration files. When multiple configurations ar
 The default `config.ini` file contains common configurations, every other config file inherit from it.
 
 To create multiple configuration files:
-- stop the agent: tray bar icon -> pause then tray bar icon -> kill
+- click the Arduino Create Agent tray bar icon
+- select **Quit Agent** from the menu
 - find the `config.ini` file that is present in the `arduino-create-agent` installation folder 
 - copy `config.ini` or create a new ini file (e.g. `example.ini`) with content:
     ```ini
@@ -24,7 +25,8 @@ To create multiple configuration files:
 The agent supports working behind a proxy, but manual configuration is required (there is no support for automatic proxy discovery).
 
 To add proxy configuration:
-- stop the agent: tray bar icon -> pause then tray bar icon -> kill
+- click the Arduino Create Agent tray bar icon
+- select **Quit Agent** from the menu
 - find the `config.ini` file that is present in the `arduino-create-agent` installation folder
 - copy `config.ini` to a new file (e.g. `proxy.ini`) with content:
     ```ini
