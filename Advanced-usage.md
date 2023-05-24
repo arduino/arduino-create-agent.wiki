@@ -1,17 +1,29 @@
+## The configuration file location
+
+The default `config.ini` file contains common configurations.
+The location of the `config.ini`depends on the OS:
+
+- On Unix systems, it's located inside `$XDG_CONFIG_HOME/ArduinoCreateAgent/config.ini` as specified [here](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html). If `$XDG_CONFIG_HOME`is empty the location will be in `$HOME/.config/ArduinoCreateAgent/config.ini`.
+- On MacOS it's located in `$HOME/Library/Application Support/ArduinoCreateAgent/config.ini`.
+- On Windows it's located in `%AppData%\ArduinoCreateAgent\config.ini`.
+
+If you need to know the exact location of the config, or you need to modify it, you can use the "Open Configuration" menu in the tray icon menu.
+
 ## Using multiple configurations
 
-The agent supports multiple configuration files. When multiple configurations are found by the agent, the tray icon menu is expanded to contain the different configurations:
+The agent supports multiple configuration files.
+The additional configurations will override the main one (`config.ini`).
+When multiple configurations are found by the agent, the tray icon menu is expanded to contain the different configurations:
 
-![Agent multiple configuration tray icon](https://raw.githubusercontent.com/arduino/arduino-create-agent/devel/images/linux/tray-icon-multiple-profiles.png)
-
-The default `config.ini` file contains common configurations, every other config file inherit from it.
+<img src= "https://github.com/arduino/arduino-create-agent/assets/34278123/179f2225-daf6-4604-9e87-fd52b791b10e" width="150">
 
 To create multiple configuration files:
 
 1. Click the Arduino Create Agent tray bar icon.
 1. Select **Quit Agent** from the menu.
-1. Find the `config.ini` file that is present in the `arduino-create-agent` installation folder.
+1. Find the `config.ini` file (see [section above](#the-configuration-file-location)).
 1. Copy `config.ini` or create a new ini file (e.g. `example.ini`) with content:
+
     ```ini
     name = your configuration name
     ```
@@ -26,22 +38,17 @@ To create multiple configuration files:
 
 The agent supports working behind a proxy, but manual configuration is required (there is no support for automatic proxy discovery).
 
-To add proxy configuration:
+To add proxy configuration, create an additional configuration file (e.g. `proxy.ini`) with content:
 
-1. Click the Arduino Create Agent tray bar icon.
-1. Select **Quit Agent** from the menu.
-1. Find the `config.ini` file that is present in the `arduino-create-agent` installation folder.
-1. Copy `config.ini` to a new file (e.g. `proxy.ini`) with content:
-    ```ini
-    name = Proxy Enabled
-    [env]
-    http_proxy=your.proxy.here
-    https_proxy=your.https.proxyhere
-    ```
-   - Please note spaces are not allowed before and after the string `http_proxy`
-1. Restart the agent.
-1. Select the proper Proxy profile as in the image.
+```ini
+name = Proxy Enabled
+[env]
+httpProxy="your.proxy.here"
+httpsProxy="your.https.proxyhere"
+```
+- Please note spaces are not allowed before and after the string `http_proxy`
+Remember to restart the agent and to select the proper Proxy profile as in the image.
 
 Your agent will now work behind a proxy.
 
-![Agent multiple configuration tray icon](https://raw.githubusercontent.com/arduino/arduino-create-agent/devel/images/linux/tray-icon-multiple-profiles.png)
+<img src= "https://github.com/arduino/arduino-create-agent/assets/34278123/6f5e5572-d2d2-4cad-9c9b-1aad1ebc7ac5" width="150">
