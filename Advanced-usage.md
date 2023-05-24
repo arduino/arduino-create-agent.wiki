@@ -3,9 +3,9 @@
 The default `config.ini` file contains common configurations.
 The location of the `config.ini`depends on the OS:
 
-- On Unix systems, it's located inside `$XDG_CONFIG_HOME/ArduinoCreateAgent/config.ini` as specified [here](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html). If `$XDG_CONFIG_HOME`is empty the location will be in `$HOME/.config/ArduinoCreateAgent/config.ini`.
-- On MacOS it's located in `$HOME/Library/Application Support/ArduinoCreateAgent/config.ini`.
-- On Windows it's located in `%AppData%\ArduinoCreateAgent\config.ini`.
+- On Unix systems, it's located inside `$XDG_CONFIG_HOME/ArduinoCreateAgent/config.ini` as specified [here](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html). If `$XDG_CONFIG_HOME`is empty, the location will be in `$HOME/.config/ArduinoCreateAgent/config.ini`.
+- On macOS, it's located in `$HOME/Library/Application Support/ArduinoCreateAgent/config.ini`.
+- On Windows, it's located in `%AppData%\ArduinoCreateAgent\config.ini`.
 
 If you need to know the exact location of the config, or you need to modify it, you can use the "Open Configuration" menu in the tray icon menu.
 
@@ -27,7 +27,7 @@ To create multiple configuration files:
     ```ini
     name = your configuration name
     ```
-    add in this file other configuration options (you can override inherited values from `config.ini`)
+    Add in this file other configuration options (you can override inherited values from `config.ini`)
 1. Restart the agent.
 1. Click the tray bar icon.
 1. Select the new configuration.
@@ -46,8 +46,8 @@ name = Proxy Enabled
 httpProxy="your.proxy.here"
 httpsProxy="your.https.proxyhere"
 ```
-- Please note spaces are not allowed before and after the string `http_proxy`
-Remember to restart the agent and to select the proper Proxy profile as in the image.
+- Please note, spaces are not allowed before and after the string `httpProxy`
+Remember to restart the agent and to select the proper Proxy profile, as in the image.
 
 Your agent will now work behind a proxy.
 
