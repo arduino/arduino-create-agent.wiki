@@ -1,23 +1,23 @@
-Please remember that for compile the project, you need go version >= 1.10.x (older versions are not supported for compile)
+### Prerequisites
 
-To clone the repository, run the following command:
+To build the Arduino CLI from sources, you need the following tools to be available in your local environment:
+
+- [Go](https://go.dev/doc/install) version 1.19 or later
+- [Taskfile](https://taskfile.dev/#/installation) to help you run the most common tasks from the command line
+- libappindicator (Linux only on Ubuntu `sudo apt-get install libappindicator1 libappindicator3-0.1-cil libappindicator3-0.1-cil-dev libappindicator3-1 libappindicator3-dev libgtk-3-0 libgtk-3-dev`)
+- [go-selfupdate](https://github.com/sanbornm/go-selfupdate) if you want to test automatic updates
+
+
+### Building the source code
+
+From the project folder root, just run:
+
+```shell
+task go:build
 ```
-go get github.com/arduino/arduino-create-agent
-```
 
-This will clone the repository into your [Go workspace](https://golang.org/doc/code.html#Workspaces) or create a new workspace, if one doesn't exist. You can set `$GOPATH` to define where your Go workspace is located.
-
-Now you can go to the project directory and compile it:
-```
-cd $GOPATH/src/github.com/arduino/arduino-create-agent
-go build
-```
-
-This will create the `arduino-create-agent` binary.
-
-Other prerequisites are:
-* libappindicator (Linux only on Ubuntu `sudo apt-get install libappindicator1 libappindicator3-0.1-cil libappindicator3-0.1-cil-dev libappindicator3-1 libappindicator3-dev libgtk-3-0 libgtk-3-dev`)
-* [go-selfupdate] (https://github.com/sanbornm/go-selfupdate) if you want to test automatic updates
+The project uses Go modules, so dependencies will be downloaded automatically. At the end of the build, you should find
+an `arduino-create-agent` executable in the same folder.
 
 ### Windows
 Since we are using the https://github.com/lxn/walk library, we need to ship a manifest.xml file, otherwise the error would be:
@@ -47,14 +47,4 @@ $ GOOS=linux go build
 /usr/lib/go/pkg/tool/linux_amd64/link: running gcc failed: exit status 1
 /usr/sbin/ld: i386 architecture of input file `/tmp/go-link-084341451/000000.o' is incompatible with i386:x86-64 output
 collect2: error: ld returned 1 exit status
-```
-
-## GOA 2 refactoring
-The agent is transitioning to the v2 of the GOA framework for API management, please refer to the following 
-[documentation](https://github.com/goadesign/goa/tree/v2) in order to install tools and libraries
-
-
-i.e. to regenerate code from design use:
-```bash
-goa gen github.com/arduino/arduino-create-agent/design
 ```
