@@ -1,7 +1,7 @@
 In version [1.2.0-rc2](https://github.com/arduino/arduino-create-agent/releases/tag/1.2.0-rc2) crash-report functionality has been added. It allows users to report issues in a better way, helping us developers to solve sneaky bugs :bug: 
 
 ## How to enable it
-By default, the crash-report generation is turned off. To turn on the functionality, you have to enable `crashreport = true` entry in `config.ini`. You can search [here](/Advanced-usage#the-configuration-file-location) for info regarding the location of the file.
+By default, the crash-report generation is turned off. To turn on the functionality, you have to enable `crashreport = true` entry in `config.ini`. You can search [here](Advanced-usage#the-configuration-file-location) for info regarding the location of the file.
 
 ## Where are the crash-reports
 Crash-reports are placed in a folder called `logs`:
