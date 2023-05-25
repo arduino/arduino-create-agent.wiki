@@ -1,15 +1,12 @@
 In version [1.2.0-rc2](https://github.com/arduino/arduino-create-agent/releases/tag/1.2.0-rc2) crash-report functionality has been added. It allows users to report issues in a better way, helping us developers to solve sneaky bugs :bug: 
 
 ## How to enable it
-By default, the crash-report generation is turned off. To turn on the functionality, you have to enable `crashreport = true` entry in `config.ini`. This file is located in the same location as the `ArduinoCreateAgent`. A quick search should help. PS the binary name was named `ArduinoCreateBridge` in releases precedent to 1.2.0-rc3
+By default, the crash-report generation is turned off. To turn on the functionality, you have to enable `crashreport = true` entry in `config.ini`. You can search [here](/Advanced-usage#the-configuration-file-location) for info regarding the location of the file.
 
 ## Where are the crash-reports
-Crash-reports are placed in a folder called `logs` in the same folder where the `ArduinoCreateAgent` lives. A quick search should help here too.
-- In Linux they should be placed in `~/ArduinoCreateAgent-<version>/logs`
-- In windows they should be placed in `C:\users\<username>\Appdata\Roaming\ArduinoCreateAgent-<version>\logs`
-- In MacOS they should be placed in `~/Applications/ArduinoCreateAgent-<version>/ArduinoCreateAgent.app/Contents/MacOS/logs`
-
-In newer versions (starting from 1.2.0-rc3) we removed `-<version>` from the folder name
+Crash-reports are placed in a folder called `logs`:
+- In Linux and macOS they should be placed in `$HOME/.arduino-create/logs`
+- In windows they should be placed in `C:\users\<username>\Appdata\Roaming\.arduino-create\logs`
 
 ## How to clean the generated files
 If you have files inside `logs` directory you should be able to click an entry in the tray icon's menu called **Remove crash reports**
