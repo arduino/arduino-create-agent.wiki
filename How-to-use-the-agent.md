@@ -1,16 +1,16 @@
-The arduino create agent is a single binary that reads from a configuration file. Upon launching it will sit on the traybar and work in the background.
+The Arduino Create Agent is a single binary that reads from a configuration file. Upon launching, it will sit on the traybar and work in the background.
 
 It will listen to http/https and websocket connections on a range of ports from `8990` to `9000`.
 
 ### Discover the port
-You should make GET request to the `/info` endpoint on the possible ports, until you find a reply:
+You should make GET request to the `/info` endpoint on all the possible ports, until you find the correct one (the agent answers back)
 
-    $ curl http://127.0.0.1:8990/info
-    curl: (7) Failed to connect to 127.0.0.1 port 8990: Connection refused
-    $ curl http://127.0.0.1:8991/info
-    
-    $ curl http://127.0.0.1:8992/info
-    {"http":"http://127.0.0.1:8992","https":"https://127.0.0.1:8991","version":"1.0.36","ws":"ws://127.0.0.1:8992","wss":"wss://127.0.0.1:8991"}
+```
+$ curl http://127.0.0.1:8990/info
+curl: (7) Failed to connect to 127.0.0.1 port 8990: Connection refused
+$ curl http://127.0.0.1:8991/info
+{"http":"http://127.0.0.1:8991","https":"https://localhost:8992","origins":"https://local.arduino.cc:8000","os":"linux:amd64","update_url":"https://downloads.arduino.cc/","version":"0.0.0-dev","ws":"ws://127.0.0.1:8991","wss":"wss://localhost:8992"}
+```
 
 The reply will contain a json with info about the version and the http and https endpoints to use
 
@@ -30,7 +30,7 @@ socket.on('connect', function () {
 ```
 
 ### Use the debug console
-By clicking on the tray icon and going to the debug console you can try most of the websocket commands. The first command you should type in is:
+By clicking on the tray icon and then "Open Debug Console" you can try most of the websocket commands. The first command you should type in is:
 
     log on
 
@@ -41,42 +41,20 @@ To get a json list of the connected boards you can issue the command:
 
 You will receive an object of all the boards connected with USB or over the network:
 
-```json
-{
-  "Ports":[
-    {
-      "Name":"/dev/ttyACM0",
-      "SerialNumber":"",
-      "DeviceClass":"",
-      "IsOpen":false,
-      "IsPrimary":false,
-      "Baud":0,
-      "BufferAlgorithm":"",
-      "Ver":"1.0.36",
-      "NetworkPort":false,
-      "VendorID":"0x2341",
-      "ProductID":"0x8036"
-    }
-  ],
-  "Network":false
-}{
-  "Ports":[
-    {
-      "Name":"192.168.1.101",
-      "SerialNumber":"",
-      "DeviceClass":"",
-      "IsOpen":false,
-      "IsPrimary":false,
-      "Baud":0,
-      "BufferAlgorithm":"",
-      "Ver":"1.0.36",
-      "NetworkPort":true,
-      "VendorID":"board=Arduino Y\\195\\186n Shield distro_version=0.1",
-      "ProductID":"Shield"
-    }
-  ],
-  "Network":true
-}
+```
+Network Ports:
+[]
+
+Serial Ports:
+[
+  {
+    "Name": "/dev/ttyACM1",
+    "SerialNumber": "510B3982514D503535202020FF103129",
+    "IsOpen": false,
+    "VendorID": "0x2341",
+    "ProductID": "0x804e"
+  }
+]
 ```
 
 ### Open/Close ports
@@ -220,9 +198,9 @@ The payload is a json object that looks like this:
 
 - hex contains the sketch binary encoded in base64 (could decode in Intel hex or raw binary)
 
-- signature is the signature of the commandline signed with the private key that matches the public key contained in the config.ini of the arduino-create-agent
+- signature is the signature of the commandline signed with the private key that matches the public key contained in the `config.ini` of the arduino create agent
 
-The results of the upload will be delivered via websocket with messages that look like:
+The output of the tool used for the upload will be delivered via websocket with a message that looks like this:
 
 ```json
 {"Msg":"avrdude: verifying ...","ProgrammerStatus":"Busy"}
