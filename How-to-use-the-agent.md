@@ -1,6 +1,6 @@
 The arduino create agent is a single binary that reads from a configuration file. Upon launching it will sit on the traybar and work in the background.
 
-It will listen to http and websocket connections on a range of ports from `8990` to `9000`.
+It will listen to http/https and websocket connections on a range of ports from `8990` to `9000`.
 
 ### Discover the port
 You should make GET request to the `/info` endpoint on the possible ports, until you find a reply:
