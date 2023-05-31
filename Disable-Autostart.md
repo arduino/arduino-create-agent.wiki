@@ -35,7 +35,7 @@
 ---
 The command line way:
 ```
-$ launchctl unload ~/Library/LaunchAgents/ArduinoCreateAgent.plist
+$ launchctl unload -w ~/Library/LaunchAgents/ArduinoCreateAgent.plist
 ```
 
 ### Linux
