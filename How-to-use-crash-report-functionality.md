@@ -6,7 +6,7 @@ By default, the crash-report generation is turned off. To turn on the functional
 ## Where are the crash-reports
 Crash-reports are placed in a folder called `logs`:
 - In Linux and macOS they should be placed in `$HOME/.arduino-create/logs`
-- In windows they should be placed in `C:\users\<username>\Appdata\Roaming\.arduino-create\logs`
+- In windows they should be placed in `C:\users\<username>\.arduino-create\logs`
 
 ## How to clean the generated files
 If you have files inside `logs` directory you should be able to click an entry in the tray icon's menu called **Remove crash reports**
