@@ -4,7 +4,7 @@ To build the Arduino CLI from sources, you need the following tools to be availa
 
 - [Go](https://go.dev/doc/install) version 1.19 or later
 - [Taskfile](https://taskfile.dev/#/installation) to help you run the most common tasks from the command line
-- libappindicator (Linux only on Ubuntu `sudo apt-get install libappindicator1 libappindicator3-0.1-cil libappindicator3-0.1-cil-dev libappindicator3-1 libappindicator3-dev libgtk-3-0 libgtk-3-dev`)
+- libappindicator (Linux only on Ubuntu `sudo apt-get install gcc libgtk-3-dev libayatana-appindicator3-dev`)
 - [go-selfupdate](https://github.com/sanbornm/go-selfupdate) if you want to test automatic updates
 
 
