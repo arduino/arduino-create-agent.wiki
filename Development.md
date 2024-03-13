@@ -18,3 +18,14 @@ task go:build
 
 The project uses Go modules, so dependencies will be downloaded automatically. At the end of the build, you should find
 an `arduino-create-agent` executable in the same folder.
+
+
+### Compile without systray support
+
+In case you prefer to build without tray icon support, use the following command:
+
+```text
+go:build-cli
+```
+
+In this case, the executable will be named `arduino-create-agent_cli`.
