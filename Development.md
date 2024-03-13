@@ -1,4 +1,4 @@
-### Prerequisites
+## Prerequisites
 
 To build the Arduino CLI from sources, you need the following tools to be available in your local environment:
 
@@ -8,7 +8,7 @@ To build the Arduino CLI from sources, you need the following tools to be availa
   **ⓘ** [**gvm**](https://github.com/moovweb/gvm) is recommended if you need to work with multiple versions of **Go** on your machine.
 - [Task](https://taskfile.dev/#/installation) to help you run the most common tasks from the command line
 
-### Building the source code
+## Building the source code
 
 From the project folder root, just run:
 
