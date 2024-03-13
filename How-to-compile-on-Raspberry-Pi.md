@@ -2,7 +2,8 @@
 
 1. In order to compile the Agent yourself, first you have to [install golang](https://go.dev/doc/install).<br />
    You must use the version specified by the `go` directive in the project's `go.mod` file:<br />
-   https://github.com/arduino/arduino-create-agent/blob/main/go.mod
+   https://github.com/arduino/arduino-create-agent/blob/main/go.mod<br />
+   **ⓘ** [**gvm**](https://github.com/moovweb/gvm) is recommended if you need to work with multiple versions of **Go** on your machine.
 1. Install **Task**:<br />
    https://taskfile.dev/installation/
 1. Then clone the repository with the following command:
