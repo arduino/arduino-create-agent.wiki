@@ -3,20 +3,20 @@
 1. In order to compile the Agent yourself, first you have to [install golang](https://go.dev/doc/install).<br />
    You must use the version specified by the `go` directive in the project's `go.mod` file:<br />
    https://github.com/arduino/arduino-create-agent/blob/main/go.mod
-2. Then clone the repository with the following command:
+1. Then clone the repository with the following command:
    ```text
    git clone https://github.com/arduino/arduino-create-agent.git
    ```
-3. Use the following command to change directory to the newly created one:
+1. Use the following command to change directory to the newly created one:
    ```text
    cd arduino-create-agent/
    ```
-4. Use the following command to build:
+1. Use the following command to build:
    ```text
    go build -v -tags cli
    ```
    **ⓘ** The `-tags cli` flag is used to generate a binary that can be run headless without GUI or trayicon support.
-5. Start the binary with the following command:
+1. Start the binary with the following command:
    ```text
    ./arduino-create-agent
    ```
@@ -60,6 +60,7 @@ INFO[0000] 	There are no serial ports to list.
 [GIN-debug] TRACE  /v2/*path                 --> github.com/gin-gonic/gin.WrapH.func1 (2 handlers)
 [GIN-debug] Listening and serving HTTP on 127.0.0.1:8991
 ```
+
 </details>
 
 ### Compile with systray support
