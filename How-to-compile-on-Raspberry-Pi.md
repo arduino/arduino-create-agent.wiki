@@ -1,6 +1,6 @@
 ### Compile without systray support
 
-1. In order to compile the Agent yourself, first you have to [install golang](https://go.dev/doc/install).<br />
+1. In order to compile the Agent yourself, first you have to [install the **Go** programming language](https://go.dev/doc/install).<br />
    You must use the version specified by the `go` directive in the project's `go.mod` file:<br />
    https://github.com/arduino/arduino-create-agent/blob/main/go.mod<br />
    **ⓘ** [**gvm**](https://github.com/moovweb/gvm) is recommended if you need to work with multiple versions of **Go** on your machine.
