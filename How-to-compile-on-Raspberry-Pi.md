@@ -3,6 +3,8 @@
 1. In order to compile the Agent yourself, first you have to [install golang](https://go.dev/doc/install).<br />
    You must use the version specified by the `go` directive in the project's `go.mod` file:<br />
    https://github.com/arduino/arduino-create-agent/blob/main/go.mod
+1. Install **Task**:<br />
+   https://taskfile.dev/installation/
 1. Then clone the repository with the following command:
    ```text
    git clone https://github.com/arduino/arduino-create-agent.git
@@ -13,12 +15,12 @@
    ```
 1. Use the following command to build:
    ```text
-   go build -v -tags cli
+   go:build-cli
    ```
-   **ⓘ** The `-tags cli` flag is used to generate a binary that can be run headless without GUI or trayicon support.
+   **ⓘ** The `go:build-cli` task is used to generate a binary that can be run headless without GUI or trayicon support.
 1. Start the binary with the following command:
    ```text
-   ./arduino-create-agent
+   ./arduino-create-agent_cli
    ```
 
 If all went well you should see something like this in the terminal window:
@@ -65,16 +67,16 @@ INFO[0000] 	There are no serial ports to list.
 
 ### Compile with systray support
 
-Is possible to build also with tray icon support. In order to do so, you have to install first the libraries required for the tray icon with the following command:
+Is possible to build also with tray icon support. In order to do so, use the following command to build instead of step 5 in the previous section:
 
 ```text
-sudo apt install libappindicator3-dev gir1.2-appindicator3-0.1 libgtk-3-dev
+task go:build
 ```
 
-Then use the following command to build instead of step 4 in the previous section:
+Start the binary with the following command:
 
 ```text
-sudo go build -v
+./arduino-create-agent
 ```
 
 ### Bonus
