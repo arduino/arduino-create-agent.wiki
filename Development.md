@@ -2,7 +2,10 @@
 
 To build the Arduino CLI from sources, you need the following tools to be available in your local environment:
 
-- [Go](https://go.dev/doc/install) version 1.19 or later
+- [Go](https://go.dev/doc/install)
+  You must use the version specified by the `go` directive in the project's `go.mod` file:<br />
+  https://github.com/arduino/arduino-create-agent/blob/main/go.mod<br />
+  **ⓘ** [**gvm**](https://github.com/moovweb/gvm) is recommended if you need to work with multiple versions of **Go** on your machine.
 - [Taskfile](https://taskfile.dev/#/installation) to help you run the most common tasks from the command line
 - libappindicator (Linux only on Ubuntu `sudo apt-get install gcc libgtk-3-dev libayatana-appindicator3-dev`)
 - [go-selfupdate](https://github.com/sanbornm/go-selfupdate) if you want to test automatic updates
