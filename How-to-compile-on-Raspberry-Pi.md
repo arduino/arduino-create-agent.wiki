@@ -1,6 +1,6 @@
 ### Compile without systray support
 
-1. In order to compile the Agent yourself, first you have to [install golang](https://pimylifeup.com/raspberry-pi-golang/).<br />
+1. In order to compile the Agent yourself, first you have to [install golang](https://go.dev/doc/install).<br />
    Please use version [1.14.15](https://golang.org/dl/go1.14.15.linux-armv6l.tar.gz)
 2. Then clone the repository with the following command:
    ```text
