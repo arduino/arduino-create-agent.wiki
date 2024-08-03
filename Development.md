@@ -1,6 +1,6 @@
 ## Prerequisites
 
-To build the Arduino CLI from sources, you need the following tools to be available in your local environment:
+To build Arduino Cloud Agent from sources, you need the following tools to be available in your local environment:
 
 - [Go](https://go.dev/doc/install)
   You must use the version specified by the `go` directive in the project's `go.mod` file:<br />
@@ -17,7 +17,7 @@ task go:build
 ```
 
 The project uses Go modules, so dependencies will be downloaded automatically. At the end of the build, you should find
-an `arduino-create-agent` executable in the same folder.
+an `arduino-cloud-agent` executable in the same folder.
 
 
 ### Compile without systray support
@@ -28,4 +28,4 @@ In case you prefer to build without tray icon support, use the following command
 go:build-cli
 ```
 
-In this case, the executable will be named `arduino-create-agent_cli`.
+In this case, the executable will be named `arduino-cloud-agent_cli`.
