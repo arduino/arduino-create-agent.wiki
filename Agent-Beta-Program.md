@@ -1,5 +1,5 @@
 
-If you want to try the latest version of the Arduino Create Agent, here you will find all the information you need.
+If you want to try the latest version of the Arduino Cloud Agent, here you will find all the information you need.
 
 **Disclaimer**: the beta versions of the Agent are not as battle-tested as the stable release, so be prepared to revert to the stable version to get your job done.
 
