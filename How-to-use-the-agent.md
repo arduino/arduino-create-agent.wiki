@@ -1,11 +1,12 @@
-The Arduino Create Agent is a single binary that reads from a configuration file. Upon launching, it will sit on the tray bar and work in the background.
+Arduino Cloud Agent is a single binary that reads from a configuration file. Upon launching, it will sit on the tray bar and work in the background.
 
 It will listen to HTTP/HTTPS and websocket connections on a range of ports from `8990` to `9000`.
 
 ### Discover the port
+
 You should make GET request to the `/info` endpoint on all the possible ports, until you find the correct one (the agent answers back)
 
-```
+```text
 $ curl http://127.0.0.1:8990/info
 curl: (7) Failed to connect to 127.0.0.1 port 8990: Connection refused
 $ curl http://127.0.0.1:8991/info
@@ -15,6 +16,7 @@ $ curl http://127.0.0.1:8991/info
 The reply will contain a JSON with info about the version and the HTTP and HTTPS endpoints to use
 
 ### Open a websocket
+
 Most of the commands can be performed with websocket instructions. We use a library called [socket.io](https://cdnjs.cloudflare.com/ajax/libs/socket.io/1.3.5/socket.io.min.js) to handle the messages.
 Once you have the websocket endpoint you need, you can:
 
@@ -30,19 +32,26 @@ socket.on('connect', function () {
 ```
 
 ### Use the debug console
+
 By clicking on the tray icon and then "Open Debug Console" you can try most of the websocket commands. The first command you should type in is:
-```
+
+```text
 log on
 ```
+
 This command will enable the output logging of the agent in the debug console
+
 ### List the boards
+
 To get a list of the connected boards, you can issue the command:
-```
+
+```text
 list
 ```
+
 You will receive an object of all the boards connected with USB or over the network:
 
-```
+```text
 Network Ports:
 []
 
@@ -61,9 +70,11 @@ Serial Ports:
 ### Open/Close ports
 
 To read input from a board connected to USB, you must first open the port with the command
-```
+
+```text
 open /dev/ttyACM0 9600 [buffer type]
 ```
+
 Where you should replace `/dev/ttyACM0` with the actual port and `9600` with the baudrate.
 
 You can specify a buffer type to use when opening a serial connection, you can use either:
@@ -96,9 +107,11 @@ or
 ```
 
 You can then close the port with
-``` 
+
+```text
 close /dev/ttyACM0
 ```
+
 You will receive a message like:
 
 ```json
@@ -112,7 +125,6 @@ You will receive a message like:
 
 or
 
-
 ```json
 {
   "Error":"We could not find the serial port /dev/ttyACM0 that you were trying to close."
@@ -122,9 +134,11 @@ or
 ### Receiving and sending data
 
 While a port is open, you can send input with
-```
+
+```text
 send /dev/ttyACM0 hello
 ```
+
 with a reply like
 
 ```
@@ -144,10 +158,13 @@ You can receive output from the serial port by listening to messages like this:
 ```
 
 ### Download a tool
+
 You can download a tool (from the Arduino `package-index.json`) on the user's computer with a command like
-```
+
+```text
 downloadtool avrdude 6.0.1-arduino5 replace
 ```
+
 receiving a reply like
 
 ```json
@@ -158,15 +175,19 @@ receiving a reply like
 ```
 
 The syntax of the command is:
-```
+
+```text
 downloadtool {{name}} {{version}} {{behaviour}}
 ```
+
 Where:
+
 - `name` identifies the tool we are going to download
 - `version` can be a version number or the string "latest"
 - `behaviour` can be "keep" (which skips the download if the tool already exists) or "replace" (which will download it again).
 
 ### Upload
+
 You can upload a binary sketch to a board connected to a port, with a POST request to be made at the HTTP endpoint.
 
 The payload is a JSON object that looks like this:
@@ -198,13 +219,14 @@ The payload is a JSON object that looks like this:
 ```
 
 Where:
+
 - `board` is the fqbn of the board we are uploading to.
 - `commandline` is the command to execute to perform the upload. This is, for example, avrdude on a Leonardo.
 - `filename` is the name of the file contained by the next field
 - `hex` contains the sketch binary encoded in base64 (could decode in Intel hex or raw binary)
 - `network` allows performing the upload via network
 - `port` is the address to use for the upload
-- `signature` is the signature of the commandline signed with the private key that matches the public key contained in the `config.ini` of the arduino create agent
+- `signature` is the signature of the commandline signed with the private key that matches the public key contained in the `config.ini` of Arduino Cloud Agent
 
 The output of the tool used for the upload will be delivered via websocket with a message that looks like this:
 
