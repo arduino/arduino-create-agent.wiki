@@ -19,7 +19,7 @@ When multiple configurations are found by the agent, the tray icon menu is expan
 
 To create multiple configuration files:
 
-1. Click the Arduino Create Agent tray bar icon.
+1. Click the Arduino Cloud Agent tray bar icon.
 1. Select **Quit Agent** from the menu.
 1. Find the `config.ini` file (see [section above](#the-configuration-file-location)).
 1. Copy `config.ini` or create a new ini file (e.g. `example.ini`) with content:
