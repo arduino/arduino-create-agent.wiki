@@ -8,6 +8,14 @@ To build Arduino Cloud Agent from sources, you need the following tools to be av
   **ⓘ** [**gvm**](https://github.com/moovweb/gvm) is recommended if you need to work with multiple versions of **Go** on your machine.
 - [Task](https://taskfile.dev/#/installation) to help you run the most common tasks from the command line
 
+## Local Development with auto-reload
+
+``` shell
+task run
+```
+
+Build the project and run it with auto-reload (if any *.go files are changed the tool is relaunched automatically) and data-race enable (to spot DATA RACE warning).
+
 ## Building the source code
 
 From the project folder root, just run:
