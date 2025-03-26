@@ -81,4 +81,6 @@ evX4GEdadudGBjHQUKjhj+k3Ydaz014aIIC7CUVkQog9B7vpB+znHJH/gCl9DqYO
 NOTE: the public key must be copied into the `config.ini` file inside backtick markers.
 
 4. Restart the agent.
-5. Use the `private.pem` to sign the commands and include the signature obtained in the `/upload` endpoint
+5. Use the `private.pem` to sign a string and send the generated signature where needed.
+
+NOTE: keep the `private.key` secure.
