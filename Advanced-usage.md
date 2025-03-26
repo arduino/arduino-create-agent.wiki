@@ -52,3 +52,33 @@ Remember to restart the agent and to select the proper Proxy profile, as in the 
 Your agent will now work behind a proxy.
 
 <img src= "https://github.com/arduino/arduino-create-agent/assets/34278123/6f5e5572-d2d2-4cad-9c9b-1aad1ebc7ac5" width="150">
+
+## How to use a private/public key to verify the signature
+
+1. Generate pub/keys pairs (for example using the openssl)
+```
+### Create a private key
+openssl genrsa -out private.pem 2048
+
+### Extract the public key from the private key
+openssl rsa -pubout -in private.pem -out public.pem
+``
+
+2. Find the `config.ini` file (see [section above](#the-configuration-file-location)).
+3. Open the file and paste the `public.pem` and into the `signatureKey`.  An example of a public key:
+```
+signatureKey = `-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtHP52M8dCYDGaC4UaOvU
+cfLqhteGX75EnbXMr6iOg7r7Of+doFV+Ee233Ly/di15CXaju3EpgUka5QSu6z2m
+4sne32aGw6T/eggY636CKcRHFPFjLmXX0CHq+Evg3E4g8W7Yslo2qu1SP3ySZCqe
+VpZHSeehlxFPpQKWXa1YiNF0gWh3cNQ0wneOsJ+ndShSuQ5C2YnSEoeoiEGVFOS0
+evX4GEdadudGBjHQUKjhj+k3Ydaz014aIIC7CUVkQog9B7vpB+znHJH/gCl9DqYO
+4mjPfHG4c5ppNu455hEe75R5q9bPc7TjBA3jpZsdrBY05lX2Q2nAQgSYIHpf78xl
+7wIDAQAB
+-----END PUBLIC KEY-----`
+```
+
+NOTE: the public key must be copied into the `config.ini` file inside backtick markers.
+
+4. Restart the agent.
+5. Use the `private.pem` to sign the commands and include the signature obtained in the `/upload` endpoint
