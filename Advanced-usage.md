@@ -53,20 +53,35 @@ Your agent will now work behind a proxy.
 
 <img src= "https://github.com/arduino/arduino-create-agent/assets/34278123/6f5e5572-d2d2-4cad-9c9b-1aad1ebc7ac5" width="150">
 
-## How to use a private/public key to verify the signature
+## How to Use a Custom Private/Public Key to Sign and Verify Commands
 
-1. Generate pub/keys pairs (for example using the openssl)
-```
-### Create a private key
+The Arduino Cloud Agent verifies commands before executing them. This verification is based on public/private key pairs to ensure that only commands signed with the Arduino private key can be executed, preventing arbitrary commands from running.
+
+The private key is securely managed by Arduino and is used by the API to generate the signature for commands. The Cloud Agent then uses the corresponding public key to verify the signature.
+
+If you want to use the Arduino Cloud Agent with your own public/private key pair, follow these steps:
+
+1. Generate Public/Private Key Pairs
+
+You can generate a key pair using OpenSSL:
+
+```sh
+# Create a private key
 openssl genrsa -out private.pem 2048
 
-### Extract the public key from the private key
+# Extract the public key from the private key
 openssl rsa -pubout -in private.pem -out public.pem
-``
-
-2. Find the `config.ini` file (see [section above](#the-configuration-file-location)).
-3. Open the file and paste the `public.pem` and into the `signatureKey`.  An example of a public key:
 ```
+
+2. Locate the `config.ini` File
+
+Find the `config.ini` file (refer to [the configuration file location](#the-configuration-file-location) for details).
+
+3. Update the Configuration File
+
+Open `config.ini` and paste the contents of `public.pem` into the `signatureKey` field. Below is an example of a public key entry:
+
+```ini
 signatureKey = `-----BEGIN PUBLIC KEY-----
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtHP52M8dCYDGaC4UaOvU
 cfLqhteGX75EnbXMr6iOg7r7Of+doFV+Ee233Ly/di15CXaju3EpgUka5QSu6z2m
@@ -78,9 +93,14 @@ evX4GEdadudGBjHQUKjhj+k3Ydaz014aIIC7CUVkQog9B7vpB+znHJH/gCl9DqYO
 -----END PUBLIC KEY-----`
 ```
 
-NOTE: the public key must be copied into the `config.ini` file inside backtick markers.
+**Note:** The public key must be copied into the `config.ini` file inside backtick markers.
 
-4. Restart the agent.
-5. Use the `private.pem` to sign a string and send the generated signature where needed.
+4. Restart the Arduino Cloud Agent
 
-NOTE: keep the `private.key` secure.
+After updating the configuration file, restart the agent to apply the changes.
+
+5. Sign Commands with Your Private Key
+
+Use the `private.pem` key to generated signature and send it where requested (e.g. `POST /upload` request)
+
+**Important:** Keep the `private.pem` file secure and never share it publicly.
