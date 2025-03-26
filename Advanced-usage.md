@@ -52,3 +52,51 @@ Remember to restart the agent and to select the proper Proxy profile, as in the 
 Your agent will now work behind a proxy.
 
 <img src= "https://github.com/arduino/arduino-create-agent/assets/34278123/6f5e5572-d2d2-4cad-9c9b-1aad1ebc7ac5" width="150">
+
+## How to use a custom Private/Public key
+
+> [!IMPORTANT]
+> Make sure you have the Arduino Cloud Agent version >= 1.7.0
+
+
+The Arduino Cloud Agent verifies commands before executing them. This verification is based on public/private key pairs to ensure that only commands signed with the Arduino private key can be executed, preventing arbitrary commands from running.
+
+The private key is securely managed by Arduino and is used to generate the signature for commands. The Cloud Agent then uses the corresponding public key to verify the signature.
+
+If you want to use the Arduino Cloud Agent with your own public/private key pair, follow these steps:
+
+1. Generate Public/Private Key Pairs. You can generate a key pair using OpenSSL:
+
+    ```sh
+    # Create a private key
+    openssl genrsa -out private.pem 2048
+
+    # Extract the public key from the private key
+    openssl rsa -pubout -in private.pem -out public.pem
+    ```
+
+2. Find the `config.ini` file (refer to [the configuration file location](#the-configuration-file-location) for details).
+
+3. Open `config.ini` and paste the contents of `public.pem` into the `signatureKey` field. Below is an example of a public key entry:
+
+    ```ini
+    signatureKey = `-----BEGIN PUBLIC KEY-----
+    MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtHP52M8dCYDGaC4UaOvU
+    cfLqhteGX75EnbXMr6iOg7r7Of+doFV+Ee233Ly/di15CXaju3EpgUka5QSu6z2m
+    4sne32aGw6T/eggY636CKcRHFPFjLmXX0CHq+Evg3E4g8W7Yslo2qu1SP3ySZCqe
+    VpZHSeehlxFPpQKWXa1YiNF0gWh3cNQ0wneOsJ+ndShSuQ5C2YnSEoeoiEGVFOS0
+    evX4GEdadudGBjHQUKjhj+k3Ydaz014aIIC7CUVkQog9B7vpB+znHJH/gCl9DqYO
+    4mjPfHG4c5ppNu455hEe75R5q9bPc7TjBA3jpZsdrBY05lX2Q2nAQgSYIHpf78xl
+    7wIDAQAB
+    -----END PUBLIC KEY-----`
+    ```
+
+> [!NOTE]
+> The public key must be copied into the `config.ini` file inside backtick markers.
+
+4. After updating the configuration file, restart the agent to apply the changes.
+
+5. Use the `private.pem` key to generate the signature of your commands and send them where requested (e.g., `POST /upload` request)
+
+> [!CAUTION]
+> Keep the `private.pem` file secure and never share it publicly.
