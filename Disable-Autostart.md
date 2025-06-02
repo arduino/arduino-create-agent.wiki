@@ -59,18 +59,16 @@ $ launchctl unload -w ~/Library/LaunchAgents/ArduinoCreateAgent.plist
 
 The command line way:
 
-Just remove the autostart file in your desktop manager, in Ubuntu is:
-
 ```text
-$ rm $HOME/.config/autostart/arduino-cloud-agent.desktop
+$ rm "$HOME/.config/autostart/arduino-cloud-agent.desktop"
 ```
 
 ### Manually start the agent
 
-To start manually the agent, you can open the file at:
+Run the following command from the terminal:
 
 ```text
-$ nohup $HOME/ArduinoCloudAgent/Arduino_Cloud_Agent &
+$ nohup "$HOME/ArduinoCloudAgent/Arduino_Cloud_Agent" &
 ```
 
-or in the location selected during the installation
+If you configured a custom installation location when installing Arduino Cloud Agent, adjust the command accordingly.
