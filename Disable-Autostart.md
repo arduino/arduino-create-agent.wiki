@@ -3,15 +3,15 @@
 
 ![Type 'Task Manager' in the Windows Search Bar](https://raw.githubusercontent.com/arduino/arduino-create-agent/devel/images/windows/01.png)
 
-2. Select the Startup tab
+2. Select "Startup apps" from the navigation panel at the left side of the "Task Manager" window
 
 ![Select the Startup tab](https://raw.githubusercontent.com/arduino/arduino-create-agent/devel/images/windows/02.png)
 
-3. Select the autostart file
+3. Right-click the "Arduino_Cloud_Agent.exe" item in the list of apps
 
 ![Select the autostart file](https://raw.githubusercontent.com/arduino/arduino-create-agent/devel/images/windows/03.png)
 
-4. Disable it
+4. Select "Disable" from the context menu
 
 ![Disable it](https://raw.githubusercontent.com/arduino/arduino-create-agent/devel/images/windows/04.png)
 
@@ -51,7 +51,7 @@ $ launchctl unload -w ~/Library/LaunchAgents/ArduinoCreateAgent.plist
 
 ![Select the `autostart` dir](https://raw.githubusercontent.com/arduino/arduino-create-agent/devel/images/linux/03.png)
 
-4. Move the file to the trash
+4. Move the `arduino-cloud-agent.desktop` file to the trash
 
 ![Move the file to the trash](https://raw.githubusercontent.com/arduino/arduino-create-agent/devel/images/linux/04.png)
 
